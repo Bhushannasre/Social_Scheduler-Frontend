@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8000",
+  // Trailing slash removed so "https://api.example.com/" + "/api/..." doesn't become "//api"
+  baseURL: (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/+$/, ""),
 });
 
 // Always send the saved token, even for requests made before AuthProvider's effect runs
