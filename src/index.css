@@ -1,0 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
+
+@theme {
+    --color-bg: #fafafa;
+    --color-text: #111111;
+    --font-sans: "Outfit", sans-serif;
+    --font-serif: "Urbanist", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #bbb;
+}
+
+/* ---------- Landing page 3D effects ---------- */
+.tilt {
+    --rx: 0deg;
+    --ry: 0deg;
+    --gx: 50%;
+    --gy: 50%;
+    transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+}
+.tilt-glare {
+    background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.35), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    mix-blend-mode: soft-light;
+}
+.tilt:hover .tilt-glare {
+    opacity: 1;
+}
+.depth-1 { transform: translateZ(30px); }
+.depth-2 { transform: translateZ(60px); }
+.depth-3 { transform: translateZ(90px); }
+
+.reveal {
+    opacity: 0;
+    transform: perspective(900px) translateY(40px) rotateX(14deg);
+    transform-origin: 50% 100%;
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.is-shown {
+    opacity: 1;
+    transform: none;
+}
+
+/* Moving perspective grid floor */
+.grid-floor {
+    position: absolute;
+    left: -50%;
+    right: -50%;
+    bottom: -10%;
+    height: 70%;
+    transform: perspective(500px) rotateX(62deg);
+    transform-origin: 50% 0%;
+    background-image:
+        linear-gradient(rgba(244, 63, 94, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 63, 94, 0.35) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: grid-move 3s linear infinite;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 35%, black 60%, transparent 100%);
+}
+@keyframes grid-move {
+    to { background-position: 0 60px, 0 0; }
+}
+
+/* Platform icons orbiting the globe on a tilted 3D ring */
+.orbit {
+    transform-style: preserve-3d;
+    animation: orbit-spin 22s linear infinite;
+}
+.orbit-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+}
+.orbit-item > * {
+    animation: orbit-counter 22s linear infinite;
+}
+@keyframes orbit-spin {
+    from { transform: rotateX(72deg) rotateZ(0deg); }
+    to { transform: rotateX(72deg) rotateZ(360deg); }
+}
+@keyframes orbit-counter {
+    from { transform: rotateZ(0deg) rotateX(-72deg); }
+    to { transform: rotateZ(-360deg) rotateX(-72deg); }
+}
+
+@keyframes float-y {
+    0%, 100% { transform: translateY(0) translateZ(var(--z, 0px)); }
+    50% { transform: translateY(-14px) translateZ(var(--z, 0px)); }
+}
+.float { animation: float-y 6s ease-in-out infinite; }
+.float-slow { animation: float-y 9s ease-in-out infinite; }
+
+@keyframes gradient-pan {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+.text-shine {
+    background: linear-gradient(90deg, #fb7185, #f43f5e, #f59e0b, #ec4899, #fb7185);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-pan 6s linear infinite;
+}
+
+@keyframes blob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -30px) scale(1.1); }
+    66% { transform: translate(-30px, 20px) scale(0.95); }
+}
+.blob { animation: blob 14s ease-in-out infinite; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 18s linear infinite; }
+
+/* Animated conic border */
+.border-glow {
+    position: relative;
+    isolation: isolate;
+}
+.border-glow::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from var(--angle, 0deg), transparent 60%, #f43f5e, #fb923c, transparent 90%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: angle-spin 4s linear infinite;
+    z-index: -1;
+}
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+@keyframes angle-spin { to { --angle: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .grid-floor, .orbit, .orbit-item > *, .float, .float-slow, .text-shine, .blob, .spin-slow, .border-glow::before {
+        animation: none !important;
+    }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .tilt { transform: none !important; }
+}
