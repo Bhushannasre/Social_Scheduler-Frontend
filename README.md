@@ -4,7 +4,7 @@ Create, schedule and auto-publish posts to X, LinkedIn, Facebook and Instagram f
 AI writes captions in your chosen tone (one tailored version per platform), generates images,
 and a background scheduler publishes on time.
 
-**Live demo:** https://<your-app>.vercel.app · **API:** https://<your-api>.onrender.com/api/health
+**Live demo:** https://socialscheduler-frontend-eta.vercel.app · **API health:** https://p01--socialscheduler--vbkgvgdj7dwz.code.run/api/health
 
 ## Features
 - **AI Composer**: Gemini 2.5 Flash writes posts in 10 tones; platform-aware mode writes a separate
@@ -35,7 +35,7 @@ The API must be running, and its `CLIENT_URL` must include this address.
 
 ## Deploy on Vercel
 Import this repo → framework **Vite** (settings come from `vercel.json`).
-Add the environment variable `VITE_API_BASE_URL` = `https://<your-api>.onrender.com` (no `/api`, no trailing slash), then deploy.
+Add the environment variable `VITE_API_BASE_URL` = the API's public URL, e.g. `https://p01--socialscheduler--vbkgvgdj7dwz.code.run` (no `/api`, no trailing slash), then deploy.
 It's read at build time, so redeploy after changing it.
 
 ## Pages
